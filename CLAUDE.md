@@ -1,10 +1,12 @@
 # CLAUDE.md
 
-**Last Updated**: Tue Nov 25 02:33:24 CST 2025
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+**Last Updated**: 2025-12-14
 
 ## Project Overview
 
-ZCF (Zero-Config Code Flow) is a CLI tool that automatically configures Claude Code environments. Built with TypeScript and distributed as an npm package, it provides one-click setup for Claude Code including configuration files, API settings, MCP services, and AI workflows. The current version v3.3.3 features advanced i18next internationalization, enhanced engineering templates, intelligent IDE detection, comprehensive multi-platform support including Termux compatibility, sophisticated uninstallation capabilities with advanced conflict resolution, and API provider preset system for simplified configuration. The project also integrates dual code tool support, enabling both Claude Code and Codex environment configuration.
+ZCF (Zero-Config Code Flow) is a CLI tool that automatically configures Claude Code environments. Built with TypeScript and distributed as an npm package, it provides one-click setup for Claude Code including configuration files, API settings, MCP services, and AI workflows. The current version v3.4.3 features advanced i18next internationalization, enhanced engineering templates, intelligent IDE detection, comprehensive multi-platform support including Termux compatibility, sophisticated uninstallation capabilities with advanced conflict resolution, and API provider preset system for simplified configuration. The project also integrates dual code tool support, enabling both Claude Code and Codex environment configuration.
 
 ## Architecture Overview
 
@@ -14,7 +16,7 @@ ZCF follows a modular CLI architecture with strict TypeScript typing, comprehens
 
 ```mermaid
 graph TD
-    A["🚀 ZCF Root (v3.3.3)"] --> B["src/commands"];
+    A["🚀 ZCF Root (v3.4.3)"] --> B["src/commands"];
     A --> C["src/utils"];
     A --> D["src/i18n"];
     A --> E["src/types"];
@@ -131,6 +133,12 @@ npx zcf uninstall                                    # Interactive uninstall men
 npx zcf uninstall --mode complete                    # Complete uninstallation
 npx zcf uninstall --mode custom --items ccr,backups # Custom uninstallation
 ```
+
+## Documentation & Community
+
+- **Full Documentation**: https://zcf.ufomiao.com/
+- **Telegram Community**: https://t.me/ufomiao_zcf
+- **GitHub Issues**: https://github.com/UfoMiao/zcf/issues
 
 ## Running and Development
 
@@ -326,16 +334,19 @@ graph TD
 
 1. **Advanced Windows Compatibility**: MCP configurations require sophisticated Windows path handling with proper escaping and validation
 2. **Comprehensive Configuration Backup**: All modifications create timestamped backups in `~/.claude/backup/` with full recovery capabilities
-3. **Enhanced API Configuration**: Supports Auth Token (OAuth), API Key, and CCR Proxy authentication with comprehensive validation and API provider preset system (v3.3.3+)
+3. **Enhanced API Configuration**: Supports Auth Token (OAuth), API Key, and CCR Proxy authentication with comprehensive validation and API provider preset system (v3.3.3+). Now includes **four-model architecture** (v3.4.3+) allowing separate configuration for chat, edit, moderations, and autoComplete models for advanced use cases
 4. **API Provider Preset System**: Pre-configured settings for popular providers (302.AI, GLM, MiniMax, Kimi) simplifying configuration from 5+ prompts to just 2 (provider + API key)
 5. **Advanced Workflow System**: Modular workflow installation with sophisticated dependency resolution and conflict management
 6. **Advanced CCR Integration**: Claude Code Router proxy management with configuration validation and preset management
-7. **Intelligent Auto-Update System**: Automated tool updating for Claude Code, CCR, and CCometixLine with comprehensive version checking
+7. **Intelligent Auto-Update System**: Automated tool updating for Claude Code, CCR, and CCometixLine with comprehensive version checking. Supports multiple installation methods (Homebrew, npm-global) with automatic sudo handling for Linux non-root users (v3.4.3+)
 8. **Advanced Common Tools Workflow**: Enhanced workflow category with init-project command and comprehensive agent ecosystem
 9. **Professional Template System**: Multilingual templates with professional output styles and comprehensive workflow coverage, new Codex support
 10. **Advanced i18next Integration**: Sophisticated internationalization with namespace-based translation management and dynamic language switching
 11. **Comprehensive Tool Integration**: Advanced CCR, Cometix, and CCusage integration with version management and configuration validation
 12. **Sophisticated Uninstaller**: Advanced ZCF uninstaller with selective removal, conflict resolution, and cross-platform trash integration
+13. **Enhanced Installation Support**: Smart installation method detection supporting Homebrew, npm-global, and other installation methods with automatic handling for different environments (v3.4.1+)
+14. **Profile Management**: Advanced profile switching with single API configuration export to TOML for easy provider switching. Supports saving and loading multiple API configurations (v3.4.1+)
+15. **MCP Extra Fields Preservation**: Maintains extra fields in Codex MCP configuration during updates, preserving user customizations that extend beyond standard fields (v3.4.1+)
 
 ### Testing Philosophy
 
@@ -356,9 +367,26 @@ pnpm changeset
 # Update package version based on changesets
 pnpm version
 
-# Build and publish to npm
+# Build and publish to npm (requires proper permissions)
 pnpm release
+
+# Note: Release workflow runs automatically on main branch via GitHub Actions
+# - Tests are executed via pnpm test:coverage
+# - Changesets action creates PR or publishes to npm
+# - NPM provenance is enabled for supply chain security
+# - Supports multiple installation methods (Homebrew, npm-global)
 ```
+
+### Release Process
+
+1. Create a changeset describing your changes: `pnpm changeset`
+2. Commit the changeset file to your branch
+3. Merge to main branch
+4. GitHub Actions automatically:
+   - Runs full test suite with coverage
+   - Creates a release PR (if changesets exist)
+   - Publishes to npm when PR is merged
+   - Generates provenance attestation
 
 ---
 
